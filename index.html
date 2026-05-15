@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArsipEdu - Media Pembelajaran Kearsipan Digital</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Animasi Kustom */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-pulse-slow {
+            animation: pulse 3s infinite ease-in-out;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-50 font-sans text-slate-800">
+
+    <!-- Navigation Bar -->
+    <nav class="bg-blue-700 text-white shadow-md sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <!-- Logo -->
+                <div class="flex items-center space-x-2 cursor-pointer" onclick="navigateTo('home')">
+                    <i data-lucide="database" class="text-blue-200" width="28" height="28"></i>
+                    <span class="text-xl font-bold tracking-wider">ArsipEdu<span class="text-blue-300">.</span></span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-1">
+                    <button onclick="navigateTo('home')" class="nav-btn nav-btn-home flex items-center space-x-2 px-4 py-2 rounded-lg transition-colors duration-200 bg-blue-800 text-white">
+                        <i data-lucide="home" width="20" height="20"></i>
+                        <span>Beranda</span>
+                    </button>
+                    <button onclick="navigateTo('materi')" class="nav-btn nav-btn-materi flex items-center space-x-2 px-4 py-2 rounded-lg transition-colors duration-200 hover:bg-blue-600 text-blue-100">
+                        <i data-lucide="book-open" width="20" height="20"></i>
+                        <span>Materi Belajar</span>
+                    </button>
+                    <button onclick="navigateTo('jenis')" class="nav-btn nav-btn-jenis flex items-center space-x-2 px-4 py-2 rounded-lg transition-colors duration-200 hover:bg-blue-600 text-blue-100">
+                        <i data-lucide="layers" width="20" height="20"></i>
+                        <span>Jenis Sistem Arsip</span>
+                    </button>
+                    <button onclick="navigateTo('simulasi')" class="nav-btn nav-btn-simulasi flex items-center space-x-2 px-4 py-2 rounded-lg transition-colors duration-200 hover:bg-blue-600 text-blue-100">
+                        <i data-lucide="monitor-play" width="20" height="20"></i>
+                        <span>Simulasi Praktik</span>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button onclick="toggleMobileMenu()" class="text-blue-100 hover:text-white">
+                        <i data-lucide="menu" id="icon-menu" width="28" height="28"></i>
+                        <i data-lucide="x" id="icon-close" class="hidden" width="28" height="28"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-blue-800 pb-4 px-4 shadow-inner">
+            <div class="flex flex-col space-y-2 pt-2">
+                <button onclick="navigateTo('home')" class="nav-btn-mobile nav-btn-home flex items-center space-x-3 px-4 py-3 rounded-lg text-left bg-blue-900 text-white">
+                    <i data-lucide="home" width="20" height="20"></i>
+                    <span class="font-medium">Beranda</span>
+                </button>
+                <button onclick="navigateTo('materi')" class="nav-btn-mobile nav-btn-materi flex items-center space-x-3 px-4 py-3 rounded-lg text-left text-blue-100 hover:bg-blue-700">
+                    <i data-lucide="book-open" width="20" height="20"></i>
+                    <span class="font-medium">Materi Belajar</span>
+                </button>
+                <button onclick="navigateTo('jenis')" class="nav-btn-mobile nav-btn-jenis flex items-center space-x-3 px-4 py-3 rounded-lg text-left text-blue-100 hover:bg-blue-700">
+                    <i data-lucide="layers" width="20" height="20"></i>
+                    <span class="font-medium">Jenis Sistem Arsip</span>
+                </button>
+                <button onclick="navigateTo('simulasi')" class="nav-btn-mobile nav-btn-simulasi flex items-center space-x-3 px-4 py-3 rounded-lg text-left text-blue-100 hover:bg-blue-700">
+                    <i data-lucide="monitor-play" width="20" height="20"></i>
+                    <span class="font-medium">Simulasi Praktik</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="max-w-6xl mx-auto px-4 py-8 relative min-h-[70vh]">
+        
+        <!-- ================= BERANDA VIEW ================= -->
+        <section id="view-home" class="space-y-12 fade-in">
+            <!-- Hero Section -->
+            <div class="bg-white rounded-2xl p-8 md:p-12 shadow-sm border border-slate-200 flex flex-col md:flex-row items-center gap-8">
+                <div class="flex-1 space-y-6">
+                    <div class="inline-block px-3 py-1 bg-blue-100 text-blue-700 font-semibold rounded-full text-sm">
+                        Selamat Datang di ArsipEdu
+                    </div>
+                    <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 leading-tight">
+                        Kuasai Era Baru <span class="text-blue-600">Kearsipan Digital</span>
+                    </h1>
+                    <p class="text-lg text-slate-600 leading-relaxed">
+                        Pelajari konsep dasar, manajemen, dan praktik langsung pengelolaan arsip secara digital. Tingkatkan efisiensi dan keamanan data di era modern.
+                    </p>
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <button onclick="navigateTo('materi')" class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium flex items-center transition-colors">
+                            Mulai Belajar <i data-lucide="chevron-right" width="20" height="20" class="ml-1"></i>
+                        </button>
+                        <button onclick="navigateTo('simulasi')" class="px-6 py-3 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 rounded-lg font-medium flex items-center transition-colors">
+                            Coba Simulasi <i data-lucide="monitor-play" width="20" height="20" class="ml-2 text-slate-500"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="flex-1 w-full flex justify-center">
+                    <div class="relative w-full max-w-sm aspect-square bg-blue-50 rounded-full flex items-center justify-center p-8">
+                        <img 
+                            src="https://cdn-icons-png.flaticon.com/512/3214/3214795.png" 
+                            alt="Ilustrasi Kearsipan Digital" 
+                            class="w-full h-full object-contain drop-shadow-xl animate-pulse-slow"
+                        />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature Highlights -->
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 flex flex-col items-center text-center space-y-4 hover:shadow-md transition-shadow">
+                    <div class="p-4 bg-slate-50 rounded-full text-indigo-500">
+                        <i data-lucide="search" width="32" height="32"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800">Akses Cepat</h3>
+                    <p class="text-slate-600">Temukan dokumen dalam hitungan detik tanpa membongkar tumpukan kertas.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 flex flex-col items-center text-center space-y-4 hover:shadow-md transition-shadow">
+                    <div class="p-4 bg-slate-50 rounded-full text-emerald-500">
+                        <i data-lucide="shield-check" width="32" height="32"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800">Keamanan Data</h3>
+                    <p class="text-slate-600">Arsip terenkripsi dan terlindungi dari kerusakan fisik seperti kebakaran atau rayap.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100 flex flex-col items-center text-center space-y-4 hover:shadow-md transition-shadow">
+                    <div class="p-4 bg-slate-50 rounded-full text-green-500">
+                        <i data-lucide="leaf" width="32" height="32"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-800">Ramah Lingkungan</h3>
+                    <p class="text-slate-600">Mengurangi penggunaan kertas (paperless) untuk keberlanjutan lingkungan.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= MATERI VIEW ================= -->
+        <section id="view-materi" class="space-y-8 fade-in" style="display: none;">
+            <div class="text-center space-y-4">
+                <h2 class="text-3xl font-bold text-slate-900">Materi Kearsipan Digital</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto">Pelajari teori dasar sebelum mempraktikkan simulasi pengelolaan arsip.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Materi Item 1 -->
+                <div class="bg-white p-8 rounded-xl shadow-sm border border-l-4 border-l-blue-500 border-slate-200">
+                    <h3 class="text-xl font-bold text-slate-800 mb-4">1. Pengertian Kearsipan Digital</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        Kearsipan digital adalah proses penciptaan, penyimpanan, pengelolaan, dan penemuan kembali informasi yang terekam dalam format elektronik. Berbeda dengan arsip konvensional yang berwujud kertas, arsip digital memanfaatkan perangkat keras (komputer/server) dan perangkat lunak (aplikasi/sistem informasi).
+                    </p>
+                </div>
+                <!-- Materi Item 2 -->
+                <div class="bg-white p-8 rounded-xl shadow-sm border border-l-4 border-l-blue-500 border-slate-200">
+                    <h3 class="text-xl font-bold text-slate-800 mb-4">2. Mengapa Perlu Digitalisasi Arsip?</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        Digitalisasi mengubah dokumen fisik menjadi file digital (misalnya melalui proses scanning). Tujuannya meliputi: menyelamatkan fisik dokumen asli yang rapuh, mempercepat proses temu balik (retrieval), menghemat ruang penyimpanan fisik, dan memudahkan pembagian dokumen antar divisi atau instansi secara cepat.
+                    </p>
+                </div>
+                <!-- Materi Item 3 -->
+                <div class="bg-white p-8 rounded-xl shadow-sm border border-l-4 border-l-blue-500 border-slate-200">
+                    <h3 class="text-xl font-bold text-slate-800 mb-4">3. Daur Hidup Arsip Digital</h3>
+                    <p class="text-slate-600 leading-relaxed whitespace-pre-line">Siklus arsip digital meliputi:
+- Penciptaan: Membuat atau menerima dokumen digital (email, file word, scan pdf).
+- Penggunaan & Penyimpanan: Menyimpan arsip di server/cloud dan menggunakannya untuk operasional aktif.
+- Pemeliharaan: Memastikan integritas data, backup rutin, dan keamanan file.
+- Penyusutan: Menghapus arsip yang sudah habis masa retensinya atau memindahkannya ke arsip statis untuk nilai sejarah.</p>
+                </div>
+                <!-- Materi Item 4 -->
+                <div class="bg-white p-8 rounded-xl shadow-sm border border-l-4 border-l-blue-500 border-slate-200">
+                    <h3 class="text-xl font-bold text-slate-800 mb-4">4. Manajemen Akses & Keamanan</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        Arsip digital membutuhkan manajemen akses yang ketat. Tidak semua orang boleh mengakses dokumen rahasia. Fitur seperti password, pembatasan hak akses (Read, Write, Admin), serta enkripsi data sangat penting untuk mencegah kebocoran informasi yang berharga bagi organisasi.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= JENIS VIEW ================= -->
+        <section id="view-jenis" class="space-y-8 fade-in" style="display: none;">
+            <div class="text-center space-y-4">
+                <h2 class="text-3xl font-bold text-slate-900">Jenis-Jenis Sistem Kearsipan</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto">Mengenal 5 sistem penyimpanan arsip (Filing System) yang umum digunakan untuk menata dokumen secara sistematis.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Jenis 1 -->
+                <div class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-slate-200 flex flex-col md:flex-row items-start md:space-x-6 space-y-4 md:space-y-0">
+                    <div class="p-4 bg-slate-50 rounded-xl shrink-0 border border-slate-100 text-blue-500">
+                        <i data-lucide="type" width="28" height="28"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-3">1. Sistem Abjad (Alphabetical System)</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            Sistem penyimpanan arsip yang didasarkan pada urutan abjad dari nama orang, organisasi, atau perusahaan. Sangat cocok untuk dokumen yang nama pengirim atau penerimanya lebih mudah diingat karena disusun seperti urutan kamus.
+                        </p>
+                    </div>
+                </div>
+                <!-- Jenis 2 -->
+                <div class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-slate-200 flex flex-col md:flex-row items-start md:space-x-6 space-y-4 md:space-y-0">
+                    <div class="p-4 bg-slate-50 rounded-xl shrink-0 border border-slate-100 text-emerald-500">
+                        <i data-lucide="calendar" width="28" height="28"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-3">2. Sistem Kronologis (Chronological System)</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            Penyimpanan arsip yang didasarkan pada urutan waktu, seperti tahun, bulan, dan tanggal dokumen tersebut dibuat atau diterima. Biasanya digunakan untuk arsip keuangan, kuitansi, atau riwayat transaksi.
+                        </p>
+                    </div>
+                </div>
+                <!-- Jenis 3 -->
+                <div class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-slate-200 flex flex-col md:flex-row items-start md:space-x-6 space-y-4 md:space-y-0">
+                    <div class="p-4 bg-slate-50 rounded-xl shrink-0 border border-slate-100 text-purple-500">
+                        <i data-lucide="tag" width="28" height="28"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-3">3. Sistem Subjek (Subject System)</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            Sistem kearsipan di mana dokumen disimpan berdasarkan pokok masalah atau perihal dari dokumen tersebut. Sistem ini membutuhkan daftar klasifikasi subjek yang jelas agar arsip tidak tercampur.
+                        </p>
+                    </div>
+                </div>
+                <!-- Jenis 4 -->
+                <div class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-slate-200 flex flex-col md:flex-row items-start md:space-x-6 space-y-4 md:space-y-0">
+                    <div class="p-4 bg-slate-50 rounded-xl shrink-0 border border-slate-100 text-orange-500">
+                        <i data-lucide="hash" width="28" height="28"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-3">4. Sistem Nomor (Numerical System)</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            Penyimpanan dokumen yang menggunakan kode angka atau nomor urut sebagai pengenal utama. Sangat efektif untuk rekam medis pasien, nomor polis asuransi, atau arsip yang volumenya sangat besar.
+                        </p>
+                    </div>
+                </div>
+                <!-- Jenis 5 (Centered Full Width) -->
+                <div class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-slate-200 flex flex-col md:flex-row items-start md:space-x-6 space-y-4 md:space-y-0 md:col-span-2 md:w-2/3 md:mx-auto">
+                    <div class="p-4 bg-slate-50 rounded-xl shrink-0 border border-slate-100 text-red-500">
+                        <i data-lucide="map-pin" width="28" height="28"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-3">5. Sistem Geografis (Geographical System)</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            Sistem penyimpanan yang mengelompokkan arsip berdasarkan nama tempat, wilayah, kota, atau alamat asal/tujuan dokumen. Sangat efektif untuk instansi/perusahaan yang memiliki banyak cabang di berbagai daerah.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SIMULASI VIEW ================= -->
+        <section id="view-simulasi" class="space-y-6 fade-in" style="display: none;">
+            <div class="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-slate-200">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+                    <div>
+                        <h2 class="text-2xl font-bold text-slate-900 mb-2">Simulasi Input Arsip Digital</h2>
+                        <p class="text-slate-600">
+                            Gunakan formulir simulasi di bawah ini untuk mempraktikkan proses pencatatan atau input metadata arsip ke dalam sistem.
+                        </p>
+                    </div>
+                    <a 
+                        href="https://script.google.com/a/macros/student.uny.ac.id/s/AKfycbyBCkeAIVXUg7NeU1UUEb3ZmSqyUekRb324uvjLqF6Nun9TYWn0VnTdq2muL7-Gerzz8g/exec" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        class="px-4 py-2 bg-blue-100 text-blue-700 hover:bg-blue-200 rounded-lg font-medium text-sm flex-shrink-0 transition-colors whitespace-nowrap"
+                    >
+                        Buka di Tab Baru ↗
+                    </a>
+                </div>
+
+                <!-- Warning Panel -->
+                <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-6 rounded-r">
+                    <div class="flex">
+                        <div class="flex-shrink-0 text-yellow-400">
+                            <i data-lucide="monitor-play" width="20" height="20"></i>
+                        </div>
+                        <div class="ml-3">
+                            
+                                
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Iframe Container -->
+                <div class="w-full h-[650px] bg-slate-100 rounded-lg border-2 border-slate-300 overflow-hidden shadow-inner relative flex items-center justify-center">
+                    <span class="text-slate-400 animate-pulse absolute z-0">Memuat Form Simulasi...</span>
+                    <iframe
+                        src="https://script.google.com/a/macros/student.uny.ac.id/s/AKfycbyBCkeAIVXUg7NeU1UUEb3ZmSqyUekRb324uvjLqF6Nun9TYWn0VnTdq2muL7-Gerzz8g/exec"
+                        class="w-full h-full relative z-10"
+                        frameborder="0"
+                        title="Formulir Simulasi Kearsipan UNY"
+                        allowfullscreen
+                    ></iframe>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-8 text-center mt-12">
+        <p>© 2026 EduArsip - Media Pembelajaran Kearsipan Digital.</p>
+        <p class="text-sm mt-2">Dibuat untuk keperluan simulasi pendidikan interaktif.</p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Inisialisasi Ikon Lucide
+        lucide.createIcons();
+
+        const views = ['home', 'materi', 'jenis', 'simulasi'];
+        let isMobileMenuOpen = false;
+
+        function navigateTo(tabId) {
+            // Sembunyikan semua tampilan
+            views.forEach(view => {
+                document.getElementById('view-' + view).style.display = 'none';
+            });
+
+            // Tampilkan tampilan yang dipilih
+            document.getElementById('view-' + tabId).style.display = 'block';
+
+            // Reset gaya tombol navigasi Desktop
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-blue-800', 'text-white');
+                btn.classList.add('hover:bg-blue-600', 'text-blue-100');
+            });
+
+            // Reset gaya tombol navigasi Mobile
+            document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
+                btn.classList.remove('bg-blue-900', 'text-white');
+                btn.classList.add('text-blue-100', 'hover:bg-blue-700');
+            });
+
+            // Terapkan gaya aktif pada tombol Desktop
+            document.querySelectorAll('.nav-btn-' + tabId).forEach(btn => {
+                btn.classList.add('bg-blue-800', 'text-white');
+                btn.classList.remove('hover:bg-blue-600', 'text-blue-100');
+            });
+
+            // Terapkan gaya aktif pada tombol Mobile
+            document.querySelectorAll('.nav-btn-mobile.nav-btn-' + tabId).forEach(btn => {
+                btn.classList.add('bg-blue-900', 'text-white');
+                btn.classList.remove('text-blue-100', 'hover:bg-blue-700');
+            });
+
+            // Tutup menu mobile jika sedang terbuka
+            if (isMobileMenuOpen) {
+                toggleMobileMenu();
+            }
+
+            // Gulir otomatis ke atas
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            isMobileMenuOpen = !isMobileMenuOpen;
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconMenu = document.getElementById('icon-menu');
+            const iconClose = document.getElementById('icon-close');
+
+            if (isMobileMenuOpen) {
+                mobileMenu.classList.remove('hidden');
+                iconMenu.classList.add('hidden');
+                iconClose.classList.remove('hidden');
+            } else {
+                mobileMenu.classList.add('hidden');
+                iconMenu.classList.remove('hidden');
+                iconClose.classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
